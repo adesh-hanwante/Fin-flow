@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Financial Assistant - FinanceFlow</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Get instant financial guidance with our AI-powered assistant. Ask questions about budgeting, investing, and financial planning 24/7." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinanceflo5538back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 4l8 4v12l-8 4-8-4V10l8-4z"/>
+                        <circle cx="16" cy="16" r="4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-primary">FinanceFlow</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="financial_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="advisor_marketplace.html" class="text-text-secondary hover:text-primary transition-colors">Advisors</a>
+                    <a href="financial_calculator_suite.html" class="text-text-secondary hover:text-primary transition-colors">Calculators</a>
+                    <a href="ai_chat_interface.html" class="text-primary font-semibold">AI Assistant</a>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button class="hidden sm:block text-primary hover:text-primary-700 font-semibold">Sign In</button>
+                    <button class="btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Chat Interface -->
+    <div class="flex h-screen bg-background pt-16">
+        <!-- Sidebar - Chat History -->
+        <div class="hidden lg:flex lg:w-80 bg-surface border-r border-gray-100 flex-col">
+            <!-- Sidebar Header -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-semibold text-primary">Chat History</h2>
+                    <button class="btn-primary text-sm px-3 py-2" onclick="startNewChat()">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/>
+                        </svg>
+                        New Chat
+                    </button>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="relative">
+                    <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"/>
+                    </svg>
+                    <input type="text" placeholder="Search conversations..." class="input-field pl-10 text-sm" />
+                </div>
+            </div>
+
+            <!-- Chat Categories -->
+            <div class="p-4 border-b border-gray-100">
+                <div class="flex flex-wrap gap-2">
+                    <button class="px-3 py-1 text-xs bg-primary-100 text-primary rounded-full hover:bg-primary-200 transition-colors" onclick="filterChats('budgeting')">Budgeting</button>
+                    <button class="px-3 py-1 text-xs bg-accent-100 text-accent rounded-full hover:bg-accent-200 transition-colors" onclick="filterChats('investing')">Investing</button>
+                    <button class="px-3 py-1 text-xs bg-secondary-100 text-secondary rounded-full hover:bg-secondary-200 transition-colors" onclick="filterChats('planning')">Planning</button>
+                    <button class="px-3 py-1 text-xs bg-gray-100 text-text-secondary rounded-full hover:bg-gray-200 transition-colors" onclick="filterChats('all')">All</button>
+                </div>
+            </div>
+
+            <!-- Chat List -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Recent Chat -->
+                <div class="p-3 rounded-lg bg-primary-50 border border-primary-200 cursor-pointer hover:bg-primary-100 transition-colors" onclick="loadChat('budget-optimization')">
+                    <div class="flex items-start justify-between mb-2">
+                        <h4 class="font-medium text-primary text-sm">Budget Optimization</h4>
+                        <span class="text-xs text-text-secondary">2 hours ago</span>
+                    </div>
+                    <p class="text-xs text-text-secondary line-clamp-2">How can I optimize my 50-30-20 budget for better savings?</p>
+                    <div class="flex items-center mt-2">
+                        <span class="px-2 py-1 text-xs bg-primary-200 text-primary rounded">Budgeting</span>
+                        <svg class="w-3 h-3 text-warning ml-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Investment Chat -->
+                <div class="p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" onclick="loadChat('investment-strategy')">
+                    <div class="flex items-start justify-between mb-2">
+                        <h4 class="font-medium text-primary text-sm">Investment Strategy</h4>
+                        <span class="text-xs text-text-secondary">Yesterday</span>
+                    </div>
+                    <p class="text-xs text-text-secondary line-clamp-2">Should I invest in index funds or individual stocks for long-term growth?</p>
+                    <div class="flex items-center mt-2">
+                        <span class="px-2 py-1 text-xs bg-accent-100 text-accent rounded">Investing</span>
+                    </div>
+                </div>
+
+                <!-- Retirement Planning Chat -->
+                <div class="p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" onclick="loadChat('retirement-planning')">
+                    <div class="flex items-start justify-between mb-2">
+                        <h4 class="font-medium text-primary text-sm">Retirement Planning</h4>
+                        <span class="text-xs text-text-secondary">3 days ago</span>
+                    </div>
+                    <p class="text-xs text-text-secondary line-clamp-2">How much should I contribute to my 401k to retire comfortably?</p>
+                    <div class="flex items-center mt-2">
+                        <span class="px-2 py-1 text-xs bg-secondary-100 text-secondary rounded">Planning</span>
+                    </div>
+                </div>
+
+                <!-- Emergency Fund Chat -->
+                <div class="p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" onclick="loadChat('emergency-fund')">
+                    <div class="flex items-start justify-between mb-2">
+                        <h4 class="font-medium text-primary text-sm">Emergency Fund</h4>
+                        <span class="text-xs text-text-secondary">1 week ago</span>
+                    </div>
+                    <p class="text-xs text-text-secondary line-clamp-2">What's the ideal emergency fund size for my situation?</p>
+                    <div class="flex items-center mt-2">
+                        <span class="px-2 py-1 text-xs bg-primary-100 text-primary rounded">Budgeting</span>
+                    </div>
+                </div>
+
+                <!-- Debt Management Chat -->
+                <div class="p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors" onclick="loadChat('debt-management')">
+                    <div class="flex items-start justify-between mb-2">
+                        <h4 class="font-medium text-primary text-sm">Debt Management</h4>
+                        <span class="text-xs text-text-secondary">2 weeks ago</span>
+                    </div>
+                    <p class="text-xs text-text-secondary line-clamp-2">Should I pay off credit cards or invest extra money?</p>
+                    <div class="flex items-center mt-2">
+                        <span class="px-2 py-1 text-xs bg-secondary-100 text-secondary rounded">Planning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="flex-1 flex flex-col">
+            <!-- Chat Header -->
+            <div class="bg-surface border-b border-gray-100 p-4 lg:p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-accent to-success rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-primary">AI Financial Assistant</h3>
+                            <p class="text-sm text-text-secondary">Online • Responds instantly</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <!-- Voice Input Toggle -->
+                        <button class="p-2 text-text-secondary hover:text-primary hover:bg-gray-100 rounded-lg transition-colors" onclick="toggleVoiceInput()">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z"/>
+                            </svg>
+                        </button>
+                        
+                        <!-- Schedule Advisor Call -->
+                        <button class="btn-accent text-sm px-4 py-2" onclick="window.location.href='advisor_marketplace.html'">
+                            Schedule Call
+                        </button>
+                        
+                        <!-- Mobile Menu Toggle -->
+                        <button class="lg:hidden p-2 text-text-secondary hover:text-primary hover:bg-gray-100 rounded-lg transition-colors" onclick="toggleSidebar()">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-6" id="chat-messages">
+                <!-- Welcome Message -->
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-accent to-success rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl rounded-tl-sm p-4 max-w-md">
+                        <p class="text-text-primary">Hi! I'm your AI Financial Assistant. I can help you with budgeting, investing, retirement planning, and more. What would you like to discuss today?</p>
+                        <span class="text-xs text-text-secondary mt-2 block">Just now</span>
+                    </div>
+                </div>
+
+                <!-- Smart Suggestions -->
+                <div class="flex flex-wrap gap-2 ml-11">
+                    <button class="px-4 py-2 bg-primary-50 text-primary text-sm rounded-full hover:bg-primary-100 transition-colors" onclick="sendSuggestion('Help me understand my 401k options')">
+                        Help me understand my 401k options
+                    </button>
+                    <button class="px-4 py-2 bg-accent-50 text-accent text-sm rounded-full hover:bg-accent-100 transition-colors" onclick="sendSuggestion('Should I pay off debt or invest?')">
+                        Should I pay off debt or invest?
+                    </button>
+                    <button class="px-4 py-2 bg-secondary-50 text-secondary text-sm rounded-full hover:bg-secondary-100 transition-colors" onclick="sendSuggestion('Create a savings plan for my vacation')">
+                        Create a savings plan for my vacation
+                    </button>
+                </div>
+
+                <!-- Sample User Message -->
+                <div class="flex items-start space-x-3 justify-end">
+                    <div class="bg-primary text-white rounded-2xl rounded-tr-sm p-4 max-w-md">
+                        <p>I want to optimize my budget allocation. Currently earning ₹4,15,000/month but struggling to save consistently.</p>
+                        <span class="text-xs text-primary-200 mt-2 block">2 minutes ago</span>
+                    </div>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-white text-sm font-semibold">JD</span>
+                    </div>
+                </div>
+
+                <!-- AI Response with Embedded Calculator -->
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-accent to-success rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl rounded-tl-sm p-4 max-w-2xl">
+                        <p class="text-text-primary mb-4">Great question! Based on your ₹4,15,000 monthly income, I recommend the 50-30-20 budget rule. Let me show you how this would work for your situation:</p>
+                        
+                        <!-- Embedded Budget Calculator -->
+                        <div class="bg-surface rounded-xl p-4 border border-gray-200 mb-4">
+                            <h4 class="font-semibold text-primary mb-3">Your Optimized Budget</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-primary rounded-full mr-2"></div>
+                                        <span class="text-sm text-text-primary">Needs (50%)</span>
+                                    </div>
+                                    <span class="font-semibold text-primary">₹2,07,500</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-accent rounded-full mr-2"></div>
+                                        <span class="text-sm text-text-primary">Wants (30%)</span>
+                                    </div>
+                                    <span class="font-semibold text-accent">₹1,24,500</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-3 h-3 bg-success rounded-full mr-2"></div>
+                                        <span class="text-sm text-text-primary">Savings (20%)</span>
+                                    </div>
+                                    <span class="font-semibold text-success">₹83,000</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-3 btn-primary text-sm py-2" onclick="window.location.href='financial_calculator_suite.html'">
+                                Open Full Calculator
+                            </button>
+                        </div>
+                        
+                        <p class="text-text-primary mb-3">To improve your savings consistency, I suggest:</p>
+                        <ul class="list-disc list-inside text-text-primary space-y-1 mb-4">
+                            <li>Set up automatic transfers to savings on payday</li>
+                            <li>Track your spending in the "wants" category</li>
+                            <li>Consider the envelope method for discretionary spending</li>
+                        </ul>
+                        
+                        <div class="bg-warning-50 border border-warning-200 rounded-lg p-3 mb-3">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-warning mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/>
+                                </svg>
+                                <p class="text-sm text-warning-800">For personalized investment advice and complex financial planning, I recommend consulting with one of our certified advisors.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <button class="btn-secondary text-sm px-3 py-1" onclick="saveRecommendation()">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"/>
+                                </svg>
+                                Save
+                            </button>
+                            <button class="btn-accent text-sm px-3 py-1" onclick="escalateToAdvisor()">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                                Talk to Advisor
+                            </button>
+                        </div>
+                        
+                        <span class="text-xs text-text-secondary mt-3 block">1 minute ago</span>
+                    </div>
+                </div>
+
+                <!-- Quick Reply Suggestions -->
+                <div class="flex flex-wrap gap-2 ml-11">
+                    <button class="px-3 py-1 bg-gray-100 text-text-secondary text-sm rounded-full hover:bg-gray-200 transition-colors" onclick="sendQuickReply('How do I automate my savings?')">
+                        How do I automate my savings?
+                    </button>
+                    <button class="px-3 py-1 bg-gray-100 text-text-secondary text-sm rounded-full hover:bg-gray-200 transition-colors" onclick="sendQuickReply('What about emergency funds?')">
+                        What about emergency funds?
+                    </button>
+                    <button class="px-3 py-1 bg-gray-100 text-text-secondary text-sm rounded-full hover:bg-gray-200 transition-colors" onclick="sendQuickReply('Show me investment options')">
+                        Show me investment options
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="bg-surface border-t border-gray-100 p-4 lg:p-6">
+                <div class="flex items-end space-x-4">
+                    <!-- File Upload -->
+                    <button class="p-2 text-text-secondary hover:text-primary hover:bg-gray-100 rounded-lg transition-colors" onclick="uploadDocument()">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8 4a3 3 0 00-3 3v4a5 5 0 0010 0V7a1 1 0 112 0v4a7 7 0 11-14 0V7a5 5 0 0110 0v4a3 3 0 11-6 0V7a1 1 0 012 0v4a1 1 0 102 0V7a3 3 0 00-3-3z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Message Input Field -->
+                    <div class="flex-1 relative">
+                        <textarea id="message-input" placeholder="Ask me anything about your finances..." class="w-full px-4 py-3 pr-12 border border-gray-200 rounded-xl focus:ring-4 focus:ring-primary-200 focus:border-primary-500 transition-all duration-300 resize-none" rows="1" onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+                        
+                        <!-- Voice Input Button -->
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 text-text-secondary hover:text-primary transition-colors" onclick="startVoiceInput()">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Send Button -->
+                    <button class="btn-primary px-4 py-3" onclick="sendMessage()">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="mt-2 text-xs text-text-secondary hidden" id="typing-indicator">
+                    <div class="flex items-center">
+                        <div class="flex space-x-1 mr-2">
+                            <div class="w-1 h-1 bg-text-secondary rounded-full animate-pulse"></div>
+                            <div class="w-1 h-1 bg-text-secondary rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                            <div class="w-1 h-1 bg-text-secondary rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                        </div>
+                        AI is typing...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Mobile Sidebar -->
+    <div class="fixed left-0 top-16 bottom-0 w-80 bg-surface transform -translate-x-full transition-transform duration-300 z-50 lg:hidden" id="mobile-sidebar">
+        <!-- Same content as desktop sidebar -->
+        <div class="p-6 border-b border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-primary">Chat History</h2>
+                <button class="btn-primary text-sm px-3 py-2" onclick="startNewChat()">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/>
+                    
+                    New Chat
+                </svg></button>
+            </div>
+            
+            <div class="relative">
+                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"/>
+                </svg>
+                <input type="text" placeholder="Search conversations..." class="input-field pl-10 text-sm" />
+            </div>
+        </div>
+
+        <div class="p-4 border-b border-gray-100">
+            <div class="flex flex-wrap gap-2">
+                <button class="px-3 py-1 text-xs bg-primary-100 text-primary rounded-full hover:bg-primary-200 transition-colors">Budgeting</button>
+                <button class="px-3 py-1 text-xs bg-accent-100 text-accent rounded-full hover:bg-accent-200 transition-colors">Investing</button>
+                <button class="px-3 py-1 text-xs bg-secondary-100 text-secondary rounded-full hover:bg-secondary-200 transition-colors">Planning</button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-3">
+            <!-- Same chat history items as desktop -->
+            <div class="p-3 rounded-lg bg-primary-50 border border-primary-200 cursor-pointer">
+                <div class="flex items-start justify-between mb-2">
+                    <h4 class="font-medium text-primary text-sm">Budget Optimization</h4>
+                    <span class="text-xs text-text-secondary">2 hours ago</span>
+                </div>
+                <p class="text-xs text-text-secondary line-clamp-2">How can I optimize my 50-30-20 budget for better savings?</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 4l8 4v12l-8 4-8-4V10l8-4z"/>
+                            <circle cx="16" cy="16" r="4"/>
+                        </svg>
+                        <span class="text-xl font-bold">FinanceFlow</span>
+                    </div>
+                    <p class="text-primary-200 mb-4">
+                        Democratizing wealth management through intelligent automation and personalized advisory services.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li><a href="financial_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="advisor_marketplace.html" class="hover:text-white transition-colors">Find Advisors</a></li>
+                        <li><a href="financial_calculator_suite.html" class="hover:text-white transition-colors">Calculators</a></li>
+                        <li><a href="ai_chat_interface.html" class="hover:text-white transition-colors">AI Assistant</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Learning Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Market Insights</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Success Stories</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li>support@financeflow.com</li>
+                        <li>1-800-FINANCE</li>
+                        <li>Mon-Fri 9AM-6PM EST</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-primary-300 text-sm">
+                    © 2025 FinanceFlow. All Rights Reserved.
+                </p>
+                <div class="flex space-x-6 text-sm text-primary-300 mt-4 md:mt-0">
+                    <a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition-colors">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chat functionality
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addUserMessage(message);
+                input.value = '';
+                autoResize(input);
+                showTypingIndicator();
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    addAIResponse(generateAIResponse(message));
+                }, 1500);
+            }
+        }
+
+        function sendSuggestion(suggestion) {
+            addUserMessage(suggestion);
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                addAIResponse(generateAIResponse(suggestion));
+            }, 1500);
+        }
+
+        function sendQuickReply(reply) {
+            addUserMessage(reply);
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                addAIResponse(generateAIResponse(reply));
+            }, 1200);
+        }
+
+        function addUserMessage(message) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3 justify-end';
+            messageDiv.innerHTML = `
+                <div class="bg-primary text-white rounded-2xl rounded-tr-sm p-4 max-w-md">
+                    <p>${message}</p>
+                    <span class="text-xs text-primary-200 mt-2 block">Just now</span>
+                </div>
+                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-white text-sm font-semibold">JD</span>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function addAIResponse(response) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3';
+            messageDiv.innerHTML = `
+                <div class="w-8 h-8 bg-gradient-to-br from-accent to-success rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div class="bg-gray-50 rounded-2xl rounded-tl-sm p-4 max-w-2xl">
+                    <p class="text-text-primary">${response}</p>
+                    <span class="text-xs text-text-secondary mt-2 block">Just now</span>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function generateAIResponse(message) {
+            const responses = {
+                'Help me understand my 401k options': 'A 401(k) is an employer-sponsored retirement plan that allows you to save for retirement with tax advantages. You can contribute pre-tax dollars, and many employers offer matching contributions. The current contribution limit for 2025 is ₹19,50,500, with an additional ₹6,22,500 catch-up contribution if you\'re 50 or older.',
+                'Should I pay off debt or invest?': 'This depends on your debt interest rates and risk tolerance. Generally, if your debt has high interest rates (above 6-7%), prioritize paying it off first. For lower-rate debt, you might benefit more from investing. Consider your emergency fund status and overall financial stability.',
+                'Create a savings plan for my vacation': 'I\'d be happy to help! First, let me know: 1) When is your vacation planned? 2) What\'s your estimated budget? 3) How much can you save monthly? With this information, I can create a personalized savings timeline and suggest the best savings strategies.',
+                'How do I automate my savings?': 'Great question! Set up automatic transfers from your checking to savings account right after payday. Start with your target savings amount (like 20% of income) and treat it like a bill. You can also use apps that round up purchases and save the change.',
+                'What about emergency funds?': 'An emergency fund should cover 3-6 months of essential expenses. Keep it in a high-yield savings account for easy access. Start with ₹83,000 as a mini emergency fund, then build to your full target amount gradually.',
+                'Show me investment options': 'For beginners, I recommend starting with low-cost index funds or ETFs that track the S&P 500. These provide instant diversification and historically solid returns. Consider target-date funds for hands-off investing, or robo-advisors for automated portfolio management.'
+            };
+            
+            return responses[message] || 'That\'s a great question! Based on your financial profile, I\'d recommend discussing this with one of our certified advisors for personalized guidance. Would you like me to help you schedule a consultation?';
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typing-indicator').classList.remove('hidden');
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typing-indicator').classList.add('hidden');
+        }
+
+        function scrollToBottom() {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function startNewChat() {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-accent to-success rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl rounded-tl-sm p-4 max-w-md">
+                        <p class="text-text-primary">Hi! I'm your AI Financial Assistant. I can help you with budgeting, investing, retirement planning, and more. What would you like to discuss today?</p>
+                        <span class="text-xs text-text-secondary mt-2 block">Just now</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterChats(category) {
+            // Filter chat history by category
+            console.log('Filtering chats by:', category);
+        }
+
+        function loadChat(chatId) {
+            // Load specific chat conversation
+            console.log('Loading chat:', chatId);
+        }
+
+        function saveRecommendation() {
+            // Save AI recommendation to dashboard
+            alert('Recommendation saved to your dashboard!');
+        }
+
+        function escalateToAdvisor() {
+            // Escalate to human advisor
+            window.location.href = 'advisor_marketplace.html';
+        }
+
+        function uploadDocument() {
+            // Handle document upload
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.doc,.docx,.xls,.xlsx';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    addUserMessage(`📎 Uploaded: ${file.name}`);
+                    showTypingIndicator();
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        addAIResponse('I\'ve analyzed your document. Based on the financial information provided, I can see several opportunities for optimization. Would you like me to break down my findings?');
+                    }, 2000);
+                }
+            };
+            input.click();
+        }
+
+        function startVoiceInput() {
+            // Voice input functionality
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('message-input').value = transcript;
+                };
+                
+                recognition.start();
+            } else {
+                alert('Voice input not supported in this browser');
+            }
+        }
+
+        function toggleVoiceInput() {
+            // Toggle voice input mode
+            console.log('Voice input toggled');
+        }
+
+        // Initialize chat
+        document.addEventListener('DOMContentLoaded', function() {
+            scrollToBottom();
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

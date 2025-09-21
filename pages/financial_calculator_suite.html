@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Calculator Suite - FinanceFlow</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Comprehensive financial planning calculators including salary splitter, retirement planner, investment projector, and debt payoff tools." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ffinanceflo5538back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 4l8 4v12l-8 4-8-4V10l8-4z"/>
+                        <circle cx="16" cy="16" r="4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-primary">FinanceFlow</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="financial_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="advisor_marketplace.html" class="text-text-secondary hover:text-primary transition-colors">Advisors</a>
+                    <a href="financial_calculator_suite.html" class="text-primary font-semibold">Calculators</a>
+                    <a href="ai_chat_interface.html" class="text-text-secondary hover:text-primary transition-colors">AI Assistant</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button class="hidden sm:block text-primary hover:text-primary-700 font-semibold">Sign In</button>
+                    <button class="btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary-50 to-accent-50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl lg:text-5xl font-bold text-primary mb-6">
+                    Financial Calculator Suite
+                </h1>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                    Make informed financial decisions with our comprehensive collection of calculators. 
+                    From salary allocation to retirement planning, get instant insights to optimize your financial future.
+                </p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-surface rounded-xl p-6 text-center shadow-soft">
+                    <div class="text-3xl font-bold text-primary mb-2">7</div>
+                    <div class="text-text-secondary">Calculators</div>
+                </div>
+                <div class="bg-surface rounded-xl p-6 text-center shadow-soft">
+                    <div class="text-3xl font-bold text-accent mb-2">50K+</div>
+                    <div class="text-text-secondary">Calculations Run</div>
+                </div>
+                <div class="bg-surface rounded-xl p-6 text-center shadow-soft">
+                    <div class="text-3xl font-bold text-success mb-2">₹207.5Cr</div>
+                    <div class="text-text-secondary">Money Optimized</div>
+                </div>
+                <div class="bg-surface rounded-xl p-6 text-center shadow-soft">
+                    <div class="text-3xl font-bold text-secondary mb-2">98%</div>
+                    <div class="text-text-secondary">Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculator - Salary Splitter -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center bg-accent-100 text-accent px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/>
+                    </svg>
+                    Most Popular
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-primary mb-4">
+                    Smart Salary Splitter
+                </h2>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                    Instantly optimize your income allocation using the proven 50-30-20 rule with personalized adjustments for your unique situation.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Calculator Interface -->
+                <div class="card-elevated">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Calculate Your Optimal Budget</h3>
+                        
+                        <!-- Salary Input -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-text-primary mb-2">Monthly Take-Home Salary</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                <input type="number" value="415000" class="input-field pl-8" id="salary-input" onchange="updateSalaryCalculation()" />
+                            </div>
+                        </div>
+
+                        <!-- Customization Options -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-medium text-text-primary mb-3">Customize Your Allocation</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label class="text-sm text-text-secondary">Needs</label>
+                                        <span class="text-sm font-semibold text-primary" id="needs-percentage">50%</span>
+                                    </div>
+                                    <input type="range" min="30" max="70" value="50" class="w-full" id="needs-slider" onchange="updateCustomAllocation()" />
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label class="text-sm text-text-secondary">Wants</label>
+                                        <span class="text-sm font-semibold text-accent" id="wants-percentage">30%</span>
+                                    </div>
+                                    <input type="range" min="10" max="50" value="30" class="w-full" id="wants-slider" onchange="updateCustomAllocation()" />
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label class="text-sm text-text-secondary">Savings & Investments</label>
+                                        <span class="text-sm font-semibold text-success" id="savings-percentage">20%</span>
+                                    </div>
+                                    <input type="range" min="10" max="40" value="20" class="w-full" id="savings-slider" onchange="updateCustomAllocation()" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="space-y-4">
+                            <div class="bg-primary-50 rounded-xl p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-primary">Needs (Essential Expenses)</span>
+                                    <span class="font-bold text-primary text-lg" id="needs-amount">₹2,07,500</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                                    <div class="bg-primary h-3 rounded-full transition-all duration-300" id="needs-bar" style="width: 50%"></div>
+                                </div>
+                                <p class="text-sm text-text-secondary">Housing, utilities, groceries, transportation, minimum debt payments</p>
+                            </div>
+
+                            <div class="bg-accent-50 rounded-xl p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-accent">Wants (Lifestyle Choices)</span>
+                                    <span class="font-bold text-accent text-lg" id="wants-amount">₹1,24,500</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                                    <div class="bg-accent h-3 rounded-full transition-all duration-300" id="wants-bar" style="width: 30%"></div>
+                                </div>
+                                <p class="text-sm text-text-secondary">Entertainment, dining out, hobbies, subscriptions, shopping</p>
+                            </div>
+
+                            <div class="bg-success-50 rounded-xl p-4">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-success">Savings & Investments</span>
+                                    <span class="font-bold text-success text-lg" id="savings-amount">₹83,000</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                                    <div class="bg-success h-3 rounded-full transition-all duration-300" id="savings-bar" style="width: 20%"></div>
+                                </div>
+                                <p class="text-sm text-text-secondary">Emergency fund, retirement, investments, extra debt payments</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex space-x-3 mt-6">
+                            <button class="btn-primary flex-1" onclick="saveCalculation('salary-splitter')">
+                                Save Results
+                            </button>
+                            <button class="btn-secondary flex-1" onclick="shareCalculation()">
+                                Share with Advisor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Content -->
+                <div class="space-y-6">
+                    <div class="card-elevated">
+                        <h4 class="text-lg font-semibold text-primary mb-4">Why the 50-30-20 Rule Works</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-primary-100 rounded-full p-2 flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-primary">Balanced Approach</h5>
+                                    <p class="text-sm text-text-secondary">Ensures you cover essentials while building wealth and enjoying life.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-accent-100 rounded-full p-2 flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-primary">Flexible Framework</h5>
+                                    <p class="text-sm text-text-secondary">Adaptable to different income levels and life circumstances.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-success-100 rounded-full p-2 flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-primary">Proven Results</h5>
+                                    <p class="text-sm text-text-secondary">Used by millions to achieve financial stability and growth.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-elevated">
+                        <h4 class="text-lg font-semibold text-primary mb-4">Personalization Tips</h4>
+                        <div class="space-y-3">
+                            <div class="bg-warning-50 border-l-4 border-warning p-3 rounded">
+                                <p class="text-sm text-text-primary"><strong>High Debt:</strong> Consider allocating 60% to needs and 30% to debt payoff.</p>
+                            </div>
+                            <div class="bg-accent-50 border-l-4 border-accent p-3 rounded">
+                                <p class="text-sm text-text-primary"><strong>High Income:</strong> You might reduce needs to 40% and increase savings to 30%.</p>
+                            </div>
+                            <div class="bg-primary-50 border-l-4 border-primary p-3 rounded">
+                                <p class="text-sm text-text-primary"><strong>Starting Out:</strong> Focus on building emergency fund before increasing wants.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn-accent" onclick="window.location.href='advisor_marketplace.html'">
+                            Get Expert Guidance
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Grid -->
+    <section class="py-20 bg-gradient-to-br from-background to-primary-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-primary mb-4">
+                    Complete Financial Planning Toolkit
+                </h2>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                    Comprehensive calculators for every aspect of your financial journey, from debt management to retirement planning.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Retirement Planning Calculator -->
+                <div class="card-elevated group hover:shadow-floating transition-all duration-300">
+                    <div class="bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 1a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm4-4a1 1 0 100 2h.01a1 1 0 100-2H13zM9 9a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zM7 8a1 1 0 000 2h.01a1 1 0 000-2H7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Retirement Planning</h3>
+                    <p class="text-text-secondary mb-6">Calculate how much you need to save for retirement with employer matching, Social Security, and inflation adjustments.</p>
+                    
+                    <!-- Mini Preview -->
+                    <div class="bg-primary-50 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Current Age</span>
+                            <span class="font-semibold text-primary">30</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Target Retirement</span>
+                            <span class="font-semibold text-primary">65</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-text-secondary">Monthly Needed</span>
+                            <span class="font-semibold text-success">₹70,550</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full btn-primary" onclick="openCalculator('retirement')">
+                        Calculate Retirement
+                    </button>
+                </div>
+
+                <!-- Investment Projection Calculator -->
+                <div class="card-elevated group hover:shadow-floating transition-all duration-300">
+                    <div class="bg-gradient-to-br from-accent-100 to-accent-200 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Investment Projector</h3>
+                    <p class="text-text-secondary mb-6">Model compound growth across different contribution levels with risk-adjusted returns and market volatility.</p>
+                    
+                    <!-- Mini Preview -->
+                    <div class="bg-accent-50 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Monthly Investment</span>
+                            <span class="font-semibold text-accent">₹41,500</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Expected Return</span>
+                            <span class="font-semibold text-accent">7%</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-text-secondary">20-Year Value</span>
+                            <span class="font-semibold text-success">₹2,04,15,759</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full btn-primary" onclick="openCalculator('investment')">
+                        Project Growth
+                    </button>
+                </div>
+
+                <!-- Debt Payoff Calculator -->
+                <div class="card-elevated group hover:shadow-floating transition-all duration-300">
+                    <div class="bg-gradient-to-br from-warning-100 to-warning-200 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Debt Payoff Planner</h3>
+                    <p class="text-text-secondary mb-6">Compare avalanche vs. snowball methods with timeline visualizations and interest savings calculations.</p>
+                    
+                    <!-- Mini Preview -->
+                    <div class="bg-warning-50 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Total Debt</span>
+                            <span class="font-semibold text-warning">₹20,75,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Payoff Time</span>
+                            <span class="font-semibold text-warning">3.2 years</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-text-secondary">Interest Saved</span>
+                            <span class="font-semibold text-success">₹2,86,350</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full btn-primary" onclick="openCalculator('debt')">
+                        Plan Payoff
+                    </button>
+                </div>
+
+                <!-- Emergency Fund Calculator -->
+                <div class="card-elevated group hover:shadow-floating transition-all duration-300">
+                    <div class="bg-gradient-to-br from-success-100 to-success-200 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Emergency Fund</h3>
+                    <p class="text-text-secondary mb-6">Determine your ideal emergency fund target based on income stability, family size, and industry risk factors.</p>
+                    
+                    <!-- Mini Preview -->
+                    <div class="bg-success-50 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Monthly Expenses</span>
+                            <span class="font-semibold text-success">₹3,48,600</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Recommended</span>
+                            <span class="font-semibold text-success">6 months</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-text-secondary">Target Amount</span>
+                            <span class="font-semibold text-primary">₹20,91,600</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full btn-primary" onclick="openCalculator('emergency')">
+                        Calculate Fund
+                    </button>
+                </div>
+
+                <!-- Home Affordability Calculator -->
+                <div class="card-elevated group hover:shadow-floating transition-all duration-300">
+                    <div class="bg-gradient-to-br from-secondary-100 to-secondary-200 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Home Affordability</h3>
+                    <p class="text-text-secondary mb-6">Calculate what you can afford including down payment, PMI, property taxes, and total ownership costs.</p>
+                    
+                    <!-- Mini Preview -->
+                    <div class="bg-secondary-50 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Annual Income</span>
+                            <span class="font-semibold text-secondary">₹62,25,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Down Payment</span>
+                            <span class="font-semibold text-secondary">₹33,20,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-text-secondary">Max Home Price</span>
+                            <span class="font-semibold text-success">₹2,36,55,000</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full btn-primary" onclick="openCalculator('home')">
+                        Check Affordability
+                    </button>
+                </div>
+
+                <!-- Compound Interest Calculator -->
+                <div class="card-elevated group hover:shadow-floating transition-all duration-300">
+                    <div class="bg-gradient-to-br from-primary-100 to-accent-100 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732L14.146 12.8l-1.179 4.456a1 1 0 01-1.934 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732L9.854 7.2l1.179-4.456A1 1 0 0112 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Compound Interest</h3>
+                    <p class="text-text-secondary mb-6">Visualize the power of compound interest with different contribution frequencies and time horizons.</p>
+                    
+                    <!-- Mini Preview -->
+                    <div class="bg-gradient-to-r from-primary-50 to-accent-50 rounded-lg p-4 mb-6">
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Initial Amount</span>
+                            <span class="font-semibold text-primary">₹8,30,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mb-2">
+                            <span class="text-text-secondary">Annual Rate</span>
+                            <span class="font-semibold text-primary">8%</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-text-secondary">30-Year Value</span>
+                            <span class="font-semibold text-success">₹83,52,041</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full btn-primary" onclick="openCalculator('compound')">
+                        See Growth
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Modal -->
+    <div id="calculator-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-2xl max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-gray-100">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-primary" id="modal-title">Calculator</h3>
+                        <button onclick="closeCalculator()" class="text-text-secondary hover:text-primary">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6" id="modal-content">
+                    <!-- Calculator content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-primary mb-4">
+                    Advanced Calculator Features
+                </h2>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                    Every calculator includes powerful features to help you make informed financial decisions with confidence.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-4">Scenario Comparison</h3>
+                    <p class="text-text-secondary">
+                        Compare multiple scenarios side-by-side to see how different variables affect your financial outcomes.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-accent-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-4">Visual Results</h3>
+                    <p class="text-text-secondary">
+                        Interactive charts and graphs make complex financial data easy to understand and share with others.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-success-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 1a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm4-4a1 1 0 100 2h.01a1 1 0 100-2H13zM9 9a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zM7 8a1 1 0 000 2h.01a1 1 0 000-2H7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-4">Save & Export</h3>
+                    <p class="text-text-secondary">
+                        Save calculations to your dashboard, export to PDF, or share directly with your financial advisor.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">
+                Ready to Optimize Your Finances?
+            </h2>
+            <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                Start with our calculators and get personalized guidance from certified financial advisors to maximize your results.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors" onclick="window.location.href='financial_dashboard.html'">
+                    View Dashboard
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-primary transition-colors" onclick="window.location.href='advisor_marketplace.html'">
+                    Find an Advisor
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 4l8 4v12l-8 4-8-4V10l8-4z"/>
+                            <circle cx="16" cy="16" r="4"/>
+                        </svg>
+                        <span class="text-xl font-bold">FinanceFlow</span>
+                    </div>
+                    <p class="text-primary-200 mb-4">
+                        Democratizing wealth management through intelligent automation and personalized advisory services.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li><a href="financial_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="advisor_marketplace.html" class="hover:text-white transition-colors">Find Advisors</a></li>
+                        <li><a href="financial_calculator_suite.html" class="hover:text-white transition-colors">Calculators</a></li>
+                        <li><a href="ai_chat_interface.html" class="hover:text-white transition-colors">AI Assistant</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Learning Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Market Insights</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Success Stories</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-primary-200">
+                        <li>support@financeflow.com</li>
+                        <li>1-800-FINANCE</li>
+                        <li>Mon-Fri 9AM-6PM EST</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-primary-300 text-sm">
+                    © 2025 FinanceFlow. All Rights Reserved.
+                </p>
+                <div class="flex space-x-6 text-sm text-primary-300 mt-4 md:mt-0">
+                    <a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition-colors">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Bar (Mobile) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-surface border-t border-gray-200 p-4 md:hidden z-40">
+        <div class="flex justify-around items-center">
+            <button class="flex flex-col items-center space-y-1 text-text-secondary" onclick="window.location.href='ai_chat_interface.html'">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"/>
+                </svg>
+                <span class="text-xs">AI Chat</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-primary" onclick="window.location.href='financial_calculator_suite.html'">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 1a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm4-4a1 1 0 100 2h.01a1 1 0 100-2H13zM9 9a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zM7 8a1 1 0 000 2h.01a1 1 0 000-2H7z"/>
+                </svg>
+                <span class="text-xs">Calculator</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary" onclick="window.location.href='advisor_marketplace.html'">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                </svg>
+                <span class="text-xs">Advisors</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Salary Splitter Calculator
+        function updateSalaryCalculation() {
+            const salary = parseFloat(document.getElementById('salary-input').value) || 0;
+            const needsPercent = parseFloat(document.getElementById('needs-slider').value);
+            const wantsPercent = parseFloat(document.getElementById('wants-slider').value);
+            const savingsPercent = parseFloat(document.getElementById('savings-slider').value);
+            
+            const needs = salary * (needsPercent / 100);
+            const wants = salary * (wantsPercent / 100);
+            const savings = salary * (savingsPercent / 100);
+            
+            document.getElementById('needs-amount').textContent = `₹${needs.toLocaleString()}`;
+            document.getElementById('wants-amount').textContent = `₹${wants.toLocaleString()}`;
+            document.getElementById('savings-amount').textContent = `₹${savings.toLocaleString()}`;
+            
+            document.getElementById('needs-bar').style.width = `${needsPercent}%`;
+            document.getElementById('wants-bar').style.width = `${wantsPercent}%`;
+            document.getElementById('savings-bar').style.width = `${savingsPercent}%`;
+        }
+
+        function updateCustomAllocation() {
+            const needsPercent = parseFloat(document.getElementById('needs-slider').value);
+            const wantsPercent = parseFloat(document.getElementById('wants-slider').value);
+            const savingsPercent = parseFloat(document.getElementById('savings-slider').value);
+            
+            document.getElementById('needs-percentage').textContent = `${needsPercent}%`;
+            document.getElementById('wants-percentage').textContent = `${wantsPercent}%`;
+            document.getElementById('savings-percentage').textContent = `${savingsPercent}%`;
+            
+            updateSalaryCalculation();
+        }
+
+        // Calculator Modal Functions
+        function openCalculator(type) {
+            const modal = document.getElementById('calculator-modal');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+            
+            const calculators = {
+                retirement: {
+                    title: 'Retirement Planning Calculator',
+                    content: generateRetirementCalculator()
+                },
+                investment: {
+                    title: 'Investment Projection Calculator',
+                    content: generateInvestmentCalculator()
+                },
+                debt: {
+                    title: 'Debt Payoff Calculator',
+                    content: generateDebtCalculator()
+                },
+                emergency: {
+                    title: 'Emergency Fund Calculator',
+                    content: generateEmergencyCalculator()
+                },
+                home: {
+                    title: 'Home Affordability Calculator',
+                    content: generateHomeCalculator()
+                },
+                compound: {
+                    title: 'Compound Interest Calculator',
+                    content: generateCompoundCalculator()
+                }
+            };
+            
+            if (calculators[type]) {
+                title.textContent = calculators[type].title;
+                content.innerHTML = calculators[type].content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeCalculator() {
+            const modal = document.getElementById('calculator-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Calculator Content Generators
+        function generateRetirementCalculator() {
+            return `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Your Information</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Current Age</label>
+                                <input type="number" value="30" class="input-field" id="current-age">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Retirement Age</label>
+                                <input type="number" value="65" class="input-field" id="retirement-age">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Current Annual Income</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="6225000" class="input-field pl-8" id="annual-income">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Current Retirement Savings</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="2075000" class="input-field pl-8" id="current-savings">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Employer Match (%)</label>
+                                <input type="number" value="4" class="input-field" id="employer-match">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Retirement Projection</h4>
+                        <div class="bg-primary-50 rounded-xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-primary mb-2">₹10,35,70,056</div>
+                                <div class="text-text-secondary">Projected Retirement Balance</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Monthly Contribution Needed</span>
+                                    <span class="font-semibold text-success">₹70,550</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Years to Retirement</span>
+                                    <span class="font-semibold text-primary">35</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Monthly Retirement Income</span>
+                                    <span class="font-semibold text-accent">₹3,45,197</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full btn-primary">Save Retirement Plan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateInvestmentCalculator() {
+            return `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Investment Details</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Initial Investment</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="830000" class="input-field pl-8" id="initial-investment">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Monthly Contribution</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="41500" class="input-field pl-8" id="monthly-contribution">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Expected Annual Return (%)</label>
+                                <input type="number" value="7" step="0.1" class="input-field" id="annual-return">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Investment Period (Years)</label>
+                                <input type="number" value="20" class="input-field" id="investment-years">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Growth Projection</h4>
+                        <div class="bg-accent-50 rounded-xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-accent mb-2">₹2,04,15,759</div>
+                                <div class="text-text-secondary">Final Investment Value</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Total Contributions</span>
+                                    <span class="font-semibold text-primary">₹1,07,90,000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Investment Gains</span>
+                                    <span class="font-semibold text-success">₹96,25,759</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Return on Investment</span>
+                                    <span class="font-semibold text-accent">89.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full btn-primary">Save Investment Plan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateDebtCalculator() {
+            return `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Debt Information</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Total Debt Amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="2075000" class="input-field pl-8" id="debt-amount">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Average Interest Rate (%)</label>
+                                <input type="number" value="18.5" step="0.1" class="input-field" id="interest-rate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Monthly Payment</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="66400" class="input-field pl-8" id="monthly-payment">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Payoff Strategy</label>
+                                <select class="input-field" id="payoff-strategy">
+                                    <option value="avalanche">Debt Avalanche (Highest Interest First)</option>
+                                    <option value="snowball">Debt Snowball (Smallest Balance First)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Payoff Analysis</h4>
+                        <div class="bg-warning-50 rounded-xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-warning mb-2">3.2 Years</div>
+                                <div class="text-text-secondary">Time to Debt Freedom</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Total Interest Paid</span>
+                                    <span class="font-semibold text-error">₹4,68,950</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Interest Saved</span>
+                                    <span class="font-semibold text-success">₹2,86,350</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Total Amount Paid</span>
+                                    <span class="font-semibold text-primary">₹2,54,39,500</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full btn-primary">Save Payoff Plan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateEmergencyCalculator() {
+            return `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Your Situation</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Monthly Essential Expenses</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="348600" class="input-field pl-8" id="monthly-expenses">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Job Stability</label>
+                                <select class="input-field" id="job-stability">
+                                    <option value="stable">Very Stable (Government, Tenured)</option>
+                                    <option value="moderate">Moderately Stable (Corporate)</option>
+                                    <option value="unstable">Less Stable (Freelance, Commission)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Dependents</label>
+                                <input type="number" value="2" class="input-field" id="dependents">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Other Income Sources</label>
+                                <select class="input-field" id="other-income">
+                                    <option value="none">None</option>
+                                    <option value="some">Some (Spouse, Side Business)</option>
+                                    <option value="multiple">Multiple Sources</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Emergency Fund Target</h4>
+                        <div class="bg-success-50 rounded-xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-success mb-2">₹20,91,600</div>
+                                <div class="text-text-secondary">Recommended Emergency Fund</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Recommended Months</span>
+                                    <span class="font-semibold text-success">6 months</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Monthly Expenses</span>
+                                    <span class="font-semibold text-primary">₹3,48,600</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Minimum Fund</span>
+                                    <span class="font-semibold text-warning">₹10,45,800</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full btn-primary">Save Emergency Plan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateHomeCalculator() {
+            return `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Financial Information</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Annual Gross Income</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="6225000" class="input-field pl-8" id="gross-income">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Down Payment Available</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="3320000" class="input-field pl-8" id="down-payment">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Monthly Debt Payments</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="37350" class="input-field pl-8" id="monthly-debt">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Interest Rate (%)</label>
+                                <input type="number" value="6.5" step="0.1" class="input-field" id="mortgage-rate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Loan Term (Years)</label>
+                                <select class="input-field" id="loan-term">
+                                    <option value="30">30 Years</option>
+                                    <option value="15">15 Years</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Home Affordability</h4>
+                        <div class="bg-secondary-50 rounded-xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-secondary mb-2">₹2,36,55,000</div>
+                                <div class="text-text-secondary">Maximum Home Price</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Monthly Payment</span>
+                                    <span class="font-semibold text-primary">₹1,34,875</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Property Tax (Est.)</span>
+                                    <span class="font-semibold text-warning">₹23,655</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Insurance (Est.)</span>
+                                    <span class="font-semibold text-accent">₹11,828</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Total Monthly Cost</span>
+                                    <span class="font-semibold text-success">₹1,70,358</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full btn-primary">Save Home Budget</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateCompoundCalculator() {
+            return `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Investment Parameters</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Initial Principal</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary">₹</span>
+                                    <input type="number" value="830000" class="input-field pl-8" id="principal">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Annual Interest Rate (%)</label>
+                                <input type="number" value="8" step="0.1" class="input-field" id="compound-rate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Compounding Frequency</label>
+                                <select class="input-field" id="compound-frequency">
+                                    <option value="1">Annually</option>
+                                    <option value="4">Quarterly</option>
+                                    <option value="12">Monthly</option>
+                                    <option value="365">Daily</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">Time Period (Years)</label>
+                                <input type="number" value="30" class="input-field" id="time-period">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-primary mb-4">Compound Growth</h4>
+                        <div class="bg-gradient-to-r from-primary-50 to-accent-50 rounded-xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-primary mb-2">₹83,52,041</div>
+                                <div class="text-text-secondary">Final Amount</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Initial Principal</span>
+                                    <span class="font-semibold text-primary">₹8,30,000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Total Interest Earned</span>
+                                    <span class="font-semibold text-success">₹75,22,041</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Effective Annual Rate</span>
+                                    <span class="font-semibold text-accent">8.24%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full btn-primary">Save Compound Analysis</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Utility Functions
+        function saveCalculation(type) {
+            alert(`${type} calculation saved to your dashboard!`);
+        }
+
+        function shareCalculation() {
+            alert('Calculation shared with your advisor!');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSalaryCalculation();
+            
+            // Close modal on outside click
+            document.getElementById('calculator-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeCalculator();
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
